@@ -1,0 +1,32 @@
+vite.config.ts
+  s_c3acfca975fc63::t_62a2fc91f6d839 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "70a7d78622363f8babe972260990d80cec4f1e99",
+  "prompts": {},
+  "sessions": {
+    "s_c3acfca975fc63": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a794c6ab6108c0fd886618c",
+        "model": "kimi-k2.7-code"
+      },
+      "human_author": "xialu-pro <xialu948@gmail.com>",
+      "custom_attributes": {
+        "client_type": "ide",
+        "external_session_id": "6a794c6ab6108c0fd886618c",
+        "tool_id": "icube:applyChatSnapshotPatch",
+        "session_id": "6a794c6ab6108c0fd886618c",
+        "runtime_client": "trae-tob-git-ai",
+        "tool_type": "builtin",
+        "source_scene": "agent",
+        "operation_id": "6a7d427fb6108c0fd8866b88",
+        "edit_kind": "file_edit",
+        "dedupe_key": "6a794c6ab6108c0fd886618c:6a7d427fb6108c0fd8866b88:afterEdit:107848e1",
+        "tool_use_id": "6a7d427fb6108c0fd8866b88"
+      }
+    }
+  }
+}
