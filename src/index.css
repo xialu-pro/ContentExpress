@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Sora", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* 可编辑区块脉冲光晕动画 */
+@keyframes edit-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.45); }
+  50% { box-shadow: 0 0 0 4px rgba(0, 212, 255, 0); }
+}
+.edit-pulse {
+  animation: edit-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 发布流水线粒子流动 */
+@keyframes flow-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 28px 0; }
+}
+.flow-stripes {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,0.25) 25%, transparent 25%,
+    transparent 50%, rgba(255,255,255,0.25) 50%,
+    rgba(255,255,255,0.25) 75%, transparent 75%, transparent
+  );
+  background-size: 28px 28px;
+  animation: flow-move 0.6s linear infinite;
+}
+
+/* 网格背景纹理 */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(11, 95, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 95, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
