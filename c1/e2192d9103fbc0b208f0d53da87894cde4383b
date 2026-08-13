@@ -1,0 +1,19 @@
+package-lock.json
+  s_c3acfca975fc63::t_4bb5d88798d9a6 1-4441
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "c1e2192d9103fbc0b208f0d53da87894cde4383b",
+  "prompts": {},
+  "sessions": {
+    "s_c3acfca975fc63": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a794c6ab6108c0fd886618c",
+        "model": "glm-5.2__dev"
+      },
+      "human_author": "xialu-pro <xialu948@gmail.com>"
+    }
+  }
+}
