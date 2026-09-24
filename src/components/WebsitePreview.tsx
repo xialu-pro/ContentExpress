@@ -350,10 +350,14 @@ function ItemEditableWrapper({ blockId, itemId, index, total, children }: {
     >
       {children}
       <div
-        className={`absolute -top-2.5 right-3 flex items-center gap-0.5 rounded-full bg-ink-800 px-1 py-0.5 shadow-lg transition-all duration-200 ${
+        className={`absolute -top-2.5 right-3 flex items-center gap-0.5 rounded-full bg-ink-800 px-1 py-0.5 shadow-lg transition-all duration-200 hover:opacity-100 before:absolute before:inset-x-0 before:top-full before:h-2.5 before:content-[''] ${
           isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
         }`}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          selectBlock(blockId);
+          selectItem(itemId);
+        }}
       >
         <span className="px-1.5 text-[9px] font-bold text-slate-400">{index + 1}</span>
         <button

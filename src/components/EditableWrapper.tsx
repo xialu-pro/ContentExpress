@@ -42,10 +42,13 @@ export function EditableWrapper({ blockId, children, className = '', addItemLabe
       {children}
       {/* 悬停编辑标识 */}
       <div
-        className={`absolute -top-3 right-3 flex items-center gap-2 rounded-full bg-ink-800 px-2.5 py-1 text-[10px] font-medium shadow-lg transition-all duration-200 ${
+        className={`absolute -top-3 right-3 flex items-center gap-2 rounded-full bg-ink-800 px-2.5 py-1 text-[10px] font-medium shadow-lg transition-all duration-200 hover:opacity-100 before:absolute before:inset-x-0 before:top-full before:h-3 before:content-[''] ${
           isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
         }`}
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          selectBlock(blockId);
+        }}
       >
         <span className="flex items-center gap-1 text-electric">
           <Pencil size={10} />
