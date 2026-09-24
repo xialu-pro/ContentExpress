@@ -18,34 +18,7 @@ function ifv(item: EditableItem, key: string): string {
   return fieldValue(item.fields, key);
 }
 
-/** 检测图片是否为图床生成中的占位图（浅灰背景 + 低对比度） */
-function isPlaceholderImage(img: HTMLImageElement): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return false;
-    const w = Math.min(img.naturalWidth, 64);
-    const h = Math.min(img.naturalHeight, 64);
-    canvas.width = w;
-    canvas.height = h;
-    ctx.drawImage(img, 0, 0, w, h);
-    const data = ctx.getImageData(0, 0, w, h).data;
-    let lightCount = 0;
-    let total = 0;
-    for (let i = 0; i < data.length; i += 16) {
-      const r = data[i];
-      const g = data[i + 1];
-      const b = data[i + 2];
-      if (r > 230 && g > 230 && b > 230) lightCount += 1;
-      total += 1;
-    }
-    return total > 0 && lightCount / total > 0.75;
-  } catch {
-    return false;
-  }
-}
-
-/** 带占位背景的安全图片：加载失败或图床生成中占位时显示渐变背景 + 文字 */
+/** 带占位背景的安全图片：加载失败时显示渐变背景 + 文字 */
 function SafeImage({
   src,
   alt,
@@ -77,11 +50,6 @@ function SafeImage({
       alt={alt}
       className={className}
       onError={() => setShowFallback(true)}
-      onLoad={(e) => {
-        if (isPlaceholderImage(e.currentTarget)) {
-          setShowFallback(true);
-        }
-      }}
     />
   );
 }
